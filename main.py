@@ -55,6 +55,8 @@ while menu:
         if bandera_usuario == False:
             print("No hay datos para mostrar.")
         else:
+            ordenar_transacciones_por_usuario(transacciones, contador_transacciones)
+            
             print("\n--- Todas las transacciones registradas ---")
             for i in range(contador_transacciones):
                 nombre_usuario = transacciones[i][0]
@@ -85,7 +87,7 @@ while menu:
             elif opcion == "2":
                 mostrar_promedio_total_acciones_por_empresa(empresas, matriz_acciones, contador_transacciones)
             elif opcion == "3":
-                mostrar_usuarios_ordenados(losers, matriz_acciones, precios[0])
+                mostrar_usuarios_ordenados_invertido(losers, matriz_acciones, precios[0])
             elif opcion == "4":
                 mostrar_inversion_total_cartera(losers, matriz_acciones, precios[0])
             elif opcion == "5":

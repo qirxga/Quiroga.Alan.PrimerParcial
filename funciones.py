@@ -173,7 +173,18 @@ def mostrar_promedio_total_acciones_por_empresa(empresas: list, acciones: list, 
         print("Promedio de acciones compradas:", promedio)
         print("-----------------------------")
 
-def mostrar_usuarios_ordenados(usuarios: list, acciones: list, precios: list) -> None:
+def ordenar_transacciones_por_usuario(transacciones: list, contador: int) -> None:
+    """
+    Ordena las transacciones alfabéticamente (A-Z) según el nombre del usuario.
+    """
+    for i in range(contador - 1):
+        for j in range(contador - 1 - i):
+            if transacciones[j][0] > transacciones[j + 1][0]:
+                aux = transacciones[j]
+                transacciones[j] = transacciones[j + 1]
+                transacciones[j + 1] = aux
+
+def mostrar_usuarios_ordenados_invertido(usuarios: list, acciones: list, precios: list) -> None:
     """
     Muestra a los usuarios ordenados alfabéticamente de Z a A
     junto con el total invertido en las distintas empresas.
