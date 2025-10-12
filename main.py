@@ -4,13 +4,8 @@ usuarios = [
     "lunatico_pixel", "sombra_cristal", "ecoerrante", "navefantasma", "bytesdelabahia", "tintaenelviento", "relojoxidado", "miradacodificada", "circuitoazul", "fuego_niebla", "teclaerrante", "nebulosa_urbana", "sueño_binario", "saltofantasma", "claveoculta"
 ]
 
-#Solo para testeos 
-losers = [
-    "lunatico_pixel", "sombra_cristal"
-]
-
-for i in range(len(losers)):
-    losers[i] = normalizar_usuario(losers[i])
+for i in range(len(usuarios)):
+    usuarios[i] = normalizar_usuario(usuarios[i])
 
 empresas = [
     "Apple", "Tesla", "NVIDIA"
@@ -21,7 +16,7 @@ for j in range(len(empresas)):
 
 precios = [[10.41, 7.71, 8.50]]
 
-matriz_acciones = crear_matriz(len(losers), len(empresas), 0)
+matriz_acciones = crear_matriz(len(usuarios), len(empresas), 0)
 
 bandera_usuario = False
 
@@ -40,7 +35,7 @@ while menu:
     opcion = input("Seleccione una opción (1-4): ")
     
     if opcion == "1":
-        usuario, empresa, cantidad, precio, total = comprar_acciones(losers, empresas, precios[0], matriz_acciones)
+        usuario, empresa, cantidad, precio, total = comprar_acciones(usuarios, empresas, precios[0], matriz_acciones)
         if usuario:
             bandera_usuario = True
             transacciones[contador_transacciones][0] = usuario
@@ -83,21 +78,21 @@ while menu:
             opcion = input("Seleccione una opción (1-9): ")
             
             if opcion == "1":
-                mostrar_total_acciones_por_usuario(losers, matriz_acciones)
+                mostrar_total_acciones_por_usuario(usuarios, matriz_acciones)
             elif opcion == "2":
                 mostrar_promedio_total_acciones_por_empresa(empresas, matriz_acciones, contador_transacciones)
             elif opcion == "3":
-                mostrar_usuarios_ordenados_invertido(losers, matriz_acciones, precios[0])
+                mostrar_usuarios_ordenados_invertido(usuarios, matriz_acciones, precios[0])
             elif opcion == "4":
-                mostrar_inversion_total_cartera(losers, matriz_acciones, precios[0])
+                mostrar_inversion_total_cartera(usuarios, matriz_acciones, precios[0])
             elif opcion == "5":
-                mostrar_empresa_con_mas_acciones_por_usuario(losers, empresas, matriz_acciones)
+                mostrar_empresa_con_mas_acciones_por_usuario(usuarios, empresas, matriz_acciones)
             elif opcion == "6":
                 mostrar_accion_con_mayor_inversion(empresas, matriz_acciones, precios[0])
             elif opcion == "7":
-                mostrar_porcentaje_inversion_por_usuario(losers, matriz_acciones, precios[0])
+                mostrar_porcentaje_inversion_por_usuario(usuarios, matriz_acciones, precios[0])
             elif opcion == "8":
-                mostrar_usuarios_con_promedio_superior(losers, matriz_acciones, precios[0])
+                mostrar_usuarios_con_promedio_superior(usuarios, matriz_acciones, precios[0])
             elif opcion == "9":
                 abierto = False
                 print("Saliendo del submenú de consultas.")
