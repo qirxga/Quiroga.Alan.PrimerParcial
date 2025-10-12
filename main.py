@@ -3,14 +3,21 @@ from funciones import *
 usuarios = [
     "lunatico_pixel", "sombra_cristal", "ecoerrante", "navefantasma", "bytesdelabahia", "tintaenelviento", "relojoxidado", "miradacodificada", "circuitoazul", "fuego_niebla", "teclaerrante", "nebulosa_urbana", "sueño_binario", "saltofantasma", "claveoculta"
 ]
+
 #Solo para testeos 
 losers = [
     "lunatico_pixel", "sombra_cristal"
 ]
 
+for i in range(len(losers)):
+    losers[i] = normalizar_usuario(losers[i])
+
 empresas = [
     "Apple", "Tesla", "NVIDIA"
 ]
+
+for j in range(len(empresas)):
+    empresas[j] = normalizar_empresa(empresas[j])
 
 precios = [[10.41, 7.71, 8.50]]
 

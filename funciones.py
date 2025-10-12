@@ -35,7 +35,6 @@ def conseguir_float(mensaje: str, mensaje_error: str, minimo: float, maximo: flo
     else:
         return float_ingresado
 
-
 def verificar_elemento(elemento: str, lista: list) -> bool:
     """
     Verifica si un elemento ingresado está en la lista proporcionada.
@@ -47,20 +46,59 @@ def verificar_elemento(elemento: str, lista: list) -> bool:
             break
     return bandera
 
+def normalizar_usuario(nombre: str) -> str:
+    """
+    Convierte el primer carácter de una cadena a mayúscula y el resto a minúsculas.
+    """
+    resultado = ""
+    for i in range(len(nombre)):
+        c = nombre[i]
+        if i == 0:
+            if c >= 'a' and c <= 'z':
+                resultado += chr(ord(c) - 32)
+            else:
+                resultado += c
+        else:
+            if c >= 'A' and c <= 'Z':
+                resultado += chr(ord(c) + 32)
+            else:
+                resultado += c
+    return resultado
+
+def normalizar_empresa(nombre: str) -> str:
+    """
+    Convierte todos los caracteres de una cadena a mayúsculas.
+    """
+    resultado = ""
+    for i in range(len(nombre)):
+        c = nombre[i]
+        if c >= 'a' and c <= 'z':
+            resultado += chr(ord(c) - 32)
+        else:
+            resultado += c
+    return resultado
+
+
 def comprar_acciones(usuarios: list, empresas: list, precios: list, acciones: list) -> list:
     """
     Permite registrar una transacción de compra de acciones.
-    Actualiza la matriz 'acciones' con la cantidad comprada e imprime el total invertido.
+    Normaliza el input del usuario y de la empresa antes de validar o usar.
     """
     usuario_ingresado = conseguir_str("Ingrese su nombre de usuario:", "Error: nombre inválido.")
+    usuario_ingresado = normalizar_usuario(usuario_ingresado)
+
     while verificar_elemento(usuario_ingresado, usuarios) == False:
         print("Error: el usuario no existe.")
         usuario_ingresado = conseguir_str("Ingrese su nombre de usuario:", "Error: nombre inválido.")
+        usuario_ingresado = normalizar_usuario(usuario_ingresado)
     
     empresa_ingresada = conseguir_str("Ingrese la acción que desea comprar:", "Error: acción inválida.")
+    empresa_ingresada = normalizar_empresa(empresa_ingresada)
+
     while verificar_elemento(empresa_ingresada, empresas) == False:
         print("Error: la acción no existe.")
         empresa_ingresada = conseguir_str("Ingrese la acción que desea comprar:", "Error: acción inválida.")
+        empresa_ingresada = normalizar_empresa(empresa_ingresada)
     
     cantidad = conseguir_float("¿Cuántas acciones desea comprar?:", "Error: cantidad inválida.", 0, 500)
     
@@ -77,15 +115,12 @@ def comprar_acciones(usuarios: list, empresas: list, precios: list, acciones: li
             pos_empresa = j
             break
 
-    # Actualizar matriz de acciones
     acciones[pos_usuario][pos_empresa] += cantidad
 
-    # Calcular total invertido
     precio = precios[pos_empresa]
     total = cantidad * precio
 
     return [usuario_ingresado, empresa_ingresada, cantidad, precio, total]
-
 def mostrar_datos(nombre_usuario, empresa, cantidad, precio, total):
     """
     Muestra los datos de la ultima transaccion realizada.
