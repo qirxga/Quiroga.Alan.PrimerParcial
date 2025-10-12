@@ -22,8 +22,8 @@ max_transacciones = 100
 transacciones = crear_matriz(max_transacciones, 5, "")
 contador_transacciones = 0
 
-isRunning = True
-while isRunning:
+menu = True
+while menu:
     print("\n--- Menú Principal ---")
     print("1. Registrar una transacción")
     print("2. Visualizar todos los datos")
@@ -36,7 +36,6 @@ while isRunning:
         usuario, empresa, cantidad, precio, total = comprar_acciones(losers, empresas, precios[0], matriz_acciones)
         if usuario:
             bandera_usuario = True
-        # Guardar la transacción
             transacciones[contador_transacciones][0] = usuario
             transacciones[contador_transacciones][1] = empresa
             transacciones[contador_transacciones][2] = cantidad
@@ -83,13 +82,13 @@ while isRunning:
             elif opcion == "4":
                 mostrar_inversion_total_cartera(losers, matriz_acciones, precios[0])
             elif opcion == "5":
-                pass
+                mostrar_empresa_con_mas_acciones_por_usuario(losers, empresas, matriz_acciones)
             elif opcion == "6":
-                pass
+                mostrar_accion_con_mayor_inversion(empresas, matriz_acciones, precios[0])
             elif opcion == "7":
-                pass
+                mostrar_porcentaje_inversion_por_usuario(losers, matriz_acciones, precios[0])
             elif opcion == "8":
-                pass
+                mostrar_usuarios_con_promedio_superior(losers, matriz_acciones, precios[0])
             elif opcion == "9":
                 abierto = False
                 print("Saliendo del submenú de consultas.")

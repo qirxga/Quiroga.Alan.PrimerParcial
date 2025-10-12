@@ -64,7 +64,6 @@ def comprar_acciones(usuarios: list, empresas: list, precios: list, acciones: li
     
     cantidad = conseguir_float("¿Cuántas acciones desea comprar?:", "Error: cantidad inválida.", 0, 500)
     
-    # Buscar posición del usuario y la empresa
     pos_usuario = -1
     pos_empresa = -1
 
@@ -183,3 +182,95 @@ def mostrar_inversion_total_cartera(usuarios: list, acciones: list, precios: lis
             inversion_total = inversion_total + (acciones[i][j] * precios[j])
 
     print("Inversión total acumulada (USD):", inversion_total)
+
+def mostrar_empresa_con_mas_acciones_por_usuario(usuarios: list, empresas: list, acciones: list) -> None:
+    """
+    Muestra, por cada usuario, la empresa en la que compró más acciones.
+    """
+    print("\n--- Empresa con más acciones por usuario ---")
+
+    for i in range(len(usuarios)):
+        mayor = -1
+        pos_mayor = 0
+
+        for j in range(len(acciones[i])):
+            if acciones[i][j] > mayor:
+                mayor = acciones[i][j]
+                pos_mayor = j
+
+        print("Usuario:", usuarios[i])
+        print("Empresa con más acciones:", empresas[pos_mayor])
+        print("Cantidad de acciones:", mayor)
+        print("-----------------------------")
+
+def mostrar_accion_con_mayor_inversion(empresas: list, acciones: list, precios: list) -> None:
+    """
+    Muestra la acción con mayor inversión total (USD) en toda la cartera.
+    """
+    print("\n--- Acción con mayor inversión total (USD) ---")
+
+    inversion_por_empresa = [0] * len(empresas)
+
+    for j in range(len(empresas)):
+        acumulador = 0
+        for i in range(len(acciones)):
+            acumulador = acumulador + (acciones[i][j] * precios[j])
+        inversion_por_empresa[j] = acumulador
+
+    mayor = -1
+    pos_mayor = 0
+    for j in range(len(empresas)):
+        if inversion_por_empresa[j] > mayor:
+            mayor = inversion_por_empresa[j]
+            pos_mayor = j
+
+    print("Acción con mayor inversión:", empresas[pos_mayor])
+    print("Inversión total (USD):", mayor)
+
+def mostrar_porcentaje_inversion_por_usuario(usuarios: list, acciones: list, precios: list) -> None:
+    """
+    Muestra el porcentaje de inversión de cada usuario respecto al total acumulado.
+    """
+    total_general = 0
+
+    for i in range(len(acciones)):
+        for j in range(len(acciones[0])):
+            total_general += acciones[i][j] * precios[j]
+    
+    if total_general == 0:
+        print("No se han registrado inversiones aún. No es posible calcular porcentajes.")
+        return None
+
+    for i in range(len(usuarios)):
+        total_usuario = 0
+        for j in range(len(acciones[0])):
+            total_usuario += acciones[i][j] * precios[j]
+
+        porcentaje = (total_usuario * 100) / total_general
+        print(f"{usuarios[i]} → {(porcentaje)}% del total invertido")
+
+def mostrar_usuarios_con_promedio_superior(usuarios: list, acciones: list, precios: list) -> None:
+    """
+    Muestra los usuarios cuyo promedio de inversión supera el promedio total de la cartera.
+    """
+    total_general = 0
+    cantidad_datos = 0
+    promedios = [0] * len(usuarios)
+
+    for i in range(len(usuarios)):
+        total_usuario = 0
+        for j in range(len(acciones[0])):
+            inversion = acciones[i][j] * precios[j]
+            total_usuario += inversion
+            total_general += inversion
+            cantidad_datos += 1
+        promedios[i] = total_usuario / len(acciones[0])
+
+    promedio_general = total_general / len(usuarios)
+
+    print(f"Promedio general de inversión: {promedio_general}")
+    print("Usuarios con promedio superior:")
+
+    for i in range(len(usuarios)):
+        if promedios[i] > promedio_general:
+            print(f"{usuarios[i]} con un promedio de {promedios[i]}")
