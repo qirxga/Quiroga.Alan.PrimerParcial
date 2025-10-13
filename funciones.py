@@ -347,3 +347,59 @@ def determinar_empresa_menos_recaudacion(empresas: list, acciones: list, precios
     print("Empresa con menor recaudación:", empresas[pos_menor])
     print("Recaudación total (USD):", menor)
 
+def mostrar_usuarios_con_mas_acciones_tesla(usuarios: list, empresas: list, acciones: list) -> None:
+    """
+    Muestra a los usuarios que tienen una cantidad de acciones de Tesla superior al promedio general,
+    ordenados descendentemente según la cantidad de acciones de Tesla.
+    """
+    print("\n--- Usuarios con más acciones de Tesla que el promedio ---")
+
+    pos_tesla = -1
+    for j in range(len(empresas)):
+        if empresas[j] == "TESLA":
+            pos_tesla = j
+            break
+
+    if pos_tesla == -1:
+        print("Error: no se encontró la empresa TESLA.")
+        return
+
+    total_tesla = 0
+    for i in range(len(usuarios)):
+        total_tesla = total_tesla + acciones[i][pos_tesla]
+
+    if len(usuarios) > 0:
+        promedio_tesla = total_tesla / len(usuarios)
+    else:
+        promedio_tesla = 0
+
+    usuarios_filtrados = [""] * len(usuarios)
+    acciones_filtradas = [0] * len(usuarios)
+    contador = 0
+
+    for i in range(len(usuarios)):
+        if acciones[i][pos_tesla] > promedio_tesla:
+            usuarios_filtrados[contador] = usuarios[i]
+            acciones_filtradas[contador] = acciones[i][pos_tesla]
+            contador = contador + 1
+
+    if contador == 0:
+        print("Ningún usuario supera el promedio de acciones de Tesla.")
+        return
+
+    for i in range(contador - 1):
+        for j in range(contador - 1 - i):
+            if acciones_filtradas[j] < acciones_filtradas[j + 1]:
+                aux_acc = acciones_filtradas[j]
+                acciones_filtradas[j] = acciones_filtradas[j + 1]
+                acciones_filtradas[j + 1] = aux_acc
+
+                aux_usr = usuarios_filtrados[j]
+                usuarios_filtrados[j] = usuarios_filtrados[j + 1]
+                usuarios_filtrados[j + 1] = aux_usr
+
+    print(f"Promedio de acciones de Tesla: {promedio_tesla}")
+    print("\nUsuarios que superan ese promedio (orden descendente):")
+
+    for i in range(contador):
+        print(f"{usuarios_filtrados[i]} → {acciones_filtradas[i]} acciones de Tesla")
