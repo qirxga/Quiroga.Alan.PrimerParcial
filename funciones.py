@@ -121,6 +121,7 @@ def comprar_acciones(usuarios: list, empresas: list, precios: list, acciones: li
     total = cantidad * precio
 
     return [usuario_ingresado, empresa_ingresada, cantidad, precio, total]
+
 def mostrar_datos(nombre_usuario, empresa, cantidad, precio, total):
     """
     Muestra los datos de la ultima transaccion realizada.
@@ -297,26 +298,25 @@ def mostrar_porcentaje_inversion_por_usuario(usuarios: list, acciones: list, pre
 
 def mostrar_usuarios_con_promedio_superior(usuarios: list, acciones: list, precios: list) -> None:
     """
-    Muestra los usuarios cuyo promedio de inversión supera el promedio total de la cartera.
+    Muestra el listado de los usuarios cuyo promedio del total de sus inversiones
+    supere el promedio del total de inversiones de toda la cartera.
     """
     total_general = 0
-    cantidad_datos = 0
-    promedios = [0] * len(usuarios)
+    totales_por_usuario = [0] * len(usuarios)
+
+    num_empresas = len(acciones[0])
 
     for i in range(len(usuarios)):
         total_usuario = 0
-        for j in range(len(acciones[0])):
+        for j in range(num_empresas):
             inversion = acciones[i][j] * precios[j]
             total_usuario += inversion
             total_general += inversion
-            cantidad_datos += 1
-        promedios[i] = total_usuario / len(acciones[0])
+        totales_por_usuario[i] = total_usuario
 
     promedio_general = total_general / len(usuarios)
-
-    print(f"Promedio general de inversión: {promedio_general}")
-    print("Usuarios con promedio superior:")
-
+    print(f"Promedio general por usuario: {promedio_general}")
+    print("Usuarios con total invertido superior al promedio:")
     for i in range(len(usuarios)):
-        if promedios[i] > promedio_general:
-            print(f"{usuarios[i]} con un promedio de {promedios[i]}")
+        if totales_por_usuario[i] > promedio_general:
+            print(f"{usuarios[i]} con un total de {totales_por_usuario[i]}")

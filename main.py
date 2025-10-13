@@ -103,4 +103,3 @@ while menu:
         break
     else:
         print("Opción no válida. Por favor, intente de nuevo.")
-
