@@ -320,3 +320,30 @@ def mostrar_usuarios_con_promedio_superior(usuarios: list, acciones: list, preci
     for i in range(len(usuarios)):
         if totales_por_usuario[i] > promedio_general:
             print(f"{usuarios[i]} con un total de {totales_por_usuario[i]}")
+
+
+def determinar_empresa_menos_recaudacion(empresas: list, acciones: list, precios: list) -> None:
+    """
+    Determina la empresa que menos dinero recaudó.
+    """
+    print("\n--- Empresa con menor recaudación total (USD) ---")
+
+    recaudacion_por_empresa = [0] * len(empresas)
+
+    for j in range(len(empresas)):
+        acumulador = 0
+        for i in range(len(acciones)):
+            acumulador = acumulador + (acciones[i][j] * precios[j])
+        recaudacion_por_empresa[j] = acumulador
+
+    menor = recaudacion_por_empresa[0]
+    pos_menor = 0
+
+    for j in range(1, len(empresas)):
+        if recaudacion_por_empresa[j] < menor:
+            menor = recaudacion_por_empresa[j]
+            pos_menor = j
+
+    print("Empresa con menor recaudación:", empresas[pos_menor])
+    print("Recaudación total (USD):", menor)
+

@@ -73,7 +73,8 @@ while menu:
             print("6. Acción con mayor inversión total (USD) en toda la cartera.")
             print("7. Porcentaje de inversión por usuario respecto a la inversión total acumulada.")
             print("8. Listado de los usuarios cuyo promedio del total de sus inversiones supere el promedio del total de inversiones de toda la cartera.")
-            print("9. Salir")
+            print("9. Determinar la empresa que menos dinero recaudó.")
+            print("10. Salir")
             
             opcion = input("Seleccione una opción (1-9): ")
             
@@ -94,6 +95,8 @@ while menu:
             elif opcion == "8":
                 mostrar_usuarios_con_promedio_superior(usuarios, matriz_acciones, precios[0])
             elif opcion == "9":
+                determinar_empresa_menos_recaudacion(empresas, matriz_acciones, precios[0])
+            elif opcion == "10":
                 abierto = False
                 print("Saliendo del submenú de consultas.")
             else:
